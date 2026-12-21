@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shopping_List.Views.RecipesPage"
+             xmlns:models="clr-namespace:Shopping_List.Models"
+             xmlns:vm="clr-namespace:Shopping_List.ViewModels"
+             xmlns:views="clr-namespace:Shopping_List.Views"
+             Title="RecipesPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Product"
+                 Command="{Binding GoToAddProductCommand}"
+                 />
+
+        <ToolbarItem Text="Products List"
+                 Command="{Binding GoToProductsListCommand}"
+                 />
+        <ToolbarItem Text="View list for shops"
+                     Command="{Binding GoToProductsListForShopCommand}"
+                     />
+    </ContentPage.ToolbarItems>
+
+    <Grid x:DataType="vm:ProductCategoryListViewModel" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <HorizontalStackLayout Grid.Row="0" Margin="10" HorizontalOptions="End" Spacing="15">
+            <Entry Placeholder="New recipe" Text="{Binding NewRecipeName, Source={RelativeSource AncestorType={x:Type vm:ProductCategoryListViewModel}}}" WidthRequest="220" />
+            <Button Text="Add" Command="{Binding AddRecipeCommand, Source={RelativeSource AncestorType={x:Type vm:ProductCategoryListViewModel}}}" />
+
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Margin="15">
+            <CollectionView ItemsSource="{Binding RecipesCollection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <views:RecipeElement/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Shopping_List.ViewModels"
+             xmlns:models="clr-namespace:Shopping_List.Models"
+             x:Class="Shopping_List.Views.AddProductsPage"
+             x:DataType="vm:AddProductViewModel"
+             Title="Add Product">
+    <VerticalStackLayout>
+        <Label 
+            Text="Product Name"
+            HorizontalOptions="Center"
+            Margin="0,20,0,10" 
+            />
+        <Entry
+            x:Name="ProductNameEntry"
+            Placeholder="Product Name"
+            Text="{Binding ProductName}"
+            Margin="20,0,20,10" 
+            />
+
+
+        <Label
+            Text="Product Price Per Unit"
+            HorizontalOptions="Center"
+            Margin="0,10,0,5" 
+            />
+        <Entry
+            x:Name="ProductPriceEntry"
+            Placeholder="Product Price Per Unit"
+            Keyboard="Numeric"
+            Text="{Binding ProductPricePerUnit}"
+            Margin="20,0,20,10" 
+            
+            />
+
+
+        <Label
+            Text="Product Unit"
+            HorizontalOptions="Center"
+            Margin="0,10,0,5" 
+            />
+        <Entry 
+            x:Name="ProductUnitEntry"
+            Placeholder="Product Unit"
+            Text="{Binding ProductUnit}"
+            Margin="20,0,20,10" 
+            />
+
+
+        <Label x:Name="ProductQuantityLabel"
+            Text="Product Quantity"
+            HorizontalOptions="Center"
+            Margin="0,10,0,5" 
+               />
+        <Entry
+            x:Name="ProductQuantityEntry"
+            Placeholder="Product Quantity"
+            Keyboard="Numeric"
+            Text="{Binding ProductQuantity}"
+            Margin="20,0,20,10" 
+            />
+
+        <Picker
+            x:Name="CategoryPicker"
+            Title="Select Category"
+            Margin="20,0,20,10" 
+            ItemsSource="{Binding Categories}"
+            ItemDisplayBinding="{Binding CategoryName}"
+            SelectedItem="{Binding SelectedCategory}"
+            />
+
+        <Picker
+            x:Name="ShopPicker"
+            Title="Select Shop"
+            Margin="20,0,20,10" 
+            ItemsSource="{Binding AllShopsCollection}"
+            ItemDisplayBinding="{Binding ShopName}"
+            SelectedItem="{Binding SelectedShop}"
+            />
+
+        <Picker
+            x:Name="RecipePicker"
+            Title="Select Recipe"
+            Margin="20,0,20,10" 
+            ItemsSource="{Binding RecipesCollection}"
+            ItemDisplayBinding="{Binding RecipeName}"
+            SelectedItem="{Binding SelectedRecipe}"
+            />
+
+        <Button Text="Add Product"
+                Command="{Binding AddProductCommand}"
+                Margin="20,10,20,10" />
+
+    </VerticalStackLayout>
+</ContentPage>

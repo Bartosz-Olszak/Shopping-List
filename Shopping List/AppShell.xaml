@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Shopping_List.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Shopping_List"
+    xmlns:views="clr-namespace:Shopping_List.Views"
+    Title="Shopping_List">
+
+    <ShellContent
+        Title="Products List"
+        ContentTemplate="{DataTemplate views:ProductsListPage}"
+        Route="ProductsListPage" />
+    <ShellContent
+        Title="Add Product"
+        ContentTemplate="{DataTemplate views:AddProductsPage}"
+        Route="AddProductsPage" />
+
+
+</Shell>

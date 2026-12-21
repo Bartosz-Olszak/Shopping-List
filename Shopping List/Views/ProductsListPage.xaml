@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shopping_List.Views.ProductsListPage"
+             xmlns:models="clr-namespace:Shopping_List.Models"
+             xmlns:vm="clr-namespace:Shopping_List.ViewModels"
+             xmlns:views="clr-namespace:Shopping_List.Views"
+             Title="Products List">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Product"
+                     Command="{Binding GoToAddProductCommand}"
+                     />
+
+        <ToolbarItem Text="View list for shops"
+                     Command="{Binding GoToProductsListForShopCommand}"
+                     />
+
+        <ToolbarItem Text="Recipes"
+                     Command="{Binding GoToRecipesCommand}"
+                     />
+    </ContentPage.ToolbarItems>
+
+    <Grid x:DataType="vm:ProductCategoryListViewModel" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <HorizontalStackLayout Grid.Row="0" Margin="10" HorizontalOptions="End" Spacing="15">
+            <Button Text="Import" Command="{Binding ImportFileCommand}" />
+            <Button Text="Export" Command="{Binding ExportFileCommand}" />
+            
+            <Entry Placeholder="New category" Text="{Binding NewCategoryName}" WidthRequest="220" />
+            <Button Text="Add" Command="{Binding AddCategoryCommand}" />
+
+            <Entry Placeholder="New shop" Text="{Binding NewShopName}" WidthRequest="220" />
+            <Button Text="Add" Command="{Binding AddShopCommand}" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1" Margin="10">
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="20">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:CategoryModel">
+                        <views:ProductCategoryElement />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

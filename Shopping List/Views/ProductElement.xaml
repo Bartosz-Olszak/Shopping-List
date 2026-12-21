@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Shopping_List.Models"
+             xmlns:vm="clr-namespace:Shopping_List.ViewModels"
+             x:Class="Shopping_List.Views.ProductElement">
+    <Border Stroke="Gray" Margin="0, 3">
+        <Grid x:DataType="models:Product" Margin="5" Background="{Binding BackgroundColor}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <HorizontalStackLayout Spacing="5" VerticalOptions="Center" >
+                <Label Text="{Binding ProductName}" VerticalTextAlignment="Center" />
+                <Label Text="{Binding ProductPricePerUnit}" VerticalTextAlignment="Center" />
+                <Entry Text="{Binding ProductQuantity}" VerticalTextAlignment="Center" />
+                <Label Text="{Binding ProductUnit}" VerticalTextAlignment="Center" />
+                <Label Text="{Binding CategoryName}" VerticalTextAlignment="Center" Margin="20,0,0,0"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="End">
+                <Label VerticalTextAlignment="Center" Text="Is product optional?"/>
+                <CheckBox IsChecked="{Binding IsOptional}" />
+                <Button Text="-"
+                        Command="{Binding DecreaseQuantityCommand, Source={RelativeSource AncestorType={x:Type vm:ProductCategoryListViewModel}}}"
+                        CommandParameter="{Binding .}"
+                />
+                <Button Text="+"
+                        Command="{Binding IncreaseQuantityCommand, Source={RelativeSource AncestorType={x:Type vm:ProductCategoryListViewModel}}}"
+                        CommandParameter="{Binding .}"
+                 />
+                <Button Text="Delete"
+                        Command="{Binding DeleteProductCommand, Source={RelativeSource AncestorType={x:Type vm:ProductCategoryListViewModel}}}"
+                        CommandParameter="{Binding .}"
+                 />
+                <Label VerticalTextAlignment="Center" TextColor="Red" Text="{Binding IsOptionalText}"/>
+                <CheckBox IsChecked="{Binding IsSelected}" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

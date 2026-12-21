@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shopping_List.Views.ProductsListForShopPage"
+             xmlns:models="clr-namespace:Shopping_List.Models"
+             xmlns:vm="clr-namespace:Shopping_List.ViewModels"
+             xmlns:views="clr-namespace:Shopping_List.Views"
+             Title="Products List for Shop">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Product"
+                     Command="{Binding GoToAddProductCommand}"
+                     />
+
+        <ToolbarItem Text="Products List"
+                     Command="{Binding GoToProductsListCommand}"
+                     />
+
+        <ToolbarItem Text="Recipes"
+                     Command="{Binding GoToRecipesCommand}"
+                     />
+    </ContentPage.ToolbarItems>
+
+    <Grid x:DataType="vm:ProductCategoryListViewModel" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <HorizontalStackLayout Grid.Row="0" Margin="10" HorizontalOptions="End" Spacing="15">
+            <Label Text="Sort by:" VerticalOptions="Center" />
+            <Picker x:Name="SortingPicker" ItemsSource="{Binding SortingOptions}" SelectedItem="{Binding SelectedSortingOption}"  ItemDisplayBinding="{Binding OptionName}"/>
+            <Label Text="Ascending:" VerticalOptions="Center" />
+            <Switch IsToggled="{Binding IsSortedAscending}" />
+            
+            <Label Text="Products from shop:" VerticalOptions="Center" />
+            <Picker x:Name="ShopPicker" ItemsSource="{Binding AllShopsCollection}" SelectedItem="{Binding SelectedShop}"  ItemDisplayBinding="{Binding ShopName}"/>
+
+            <Button Text="Import" Command="{Binding ImportFileCommand}" />
+            <Button Text="Export" Command="{Binding ExportFileCommand}" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1" Margin="10">
+            <VerticalStackLayout x:Name="ProductsStackLayout" Grid.Row="1" Margin="15">
+                <CollectionView ItemsSource="{Binding DisplayedProducts}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <views:ProductElement/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
